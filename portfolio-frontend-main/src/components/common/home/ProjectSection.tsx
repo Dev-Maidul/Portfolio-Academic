@@ -6,8 +6,6 @@ import {
   Star,
   ArrowRight,
   ExternalLink,
-  Clock,
-  DollarSign,
   Code2,
   ChevronLeft,
   ChevronRight,

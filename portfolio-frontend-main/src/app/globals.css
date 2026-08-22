@@ -134,6 +134,17 @@
   h4 {
     @apply font-heading;
   }
+  button:not(:disabled),
+  [role='button'],
+  a,
+  input[type='submit'],
+  input[type='button'],
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
 }
 
 /* animations.css */

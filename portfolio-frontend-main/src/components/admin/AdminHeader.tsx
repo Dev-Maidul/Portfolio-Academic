@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { signOut } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
@@ -22,41 +22,12 @@ import Link from 'next/link';
 const AdminHeader = ({ toggleSidebar }: { toggleSidebar: () => void }) => {
   const router = useRouter();
   const profile = useProfile();
-  const [currentDateTime, setCurrentDateTime] = useState(new Date());
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   const handleLogout = async () => {
     await signOut(auth);
     router.replace('/login');
-  };
-
-  // Update time every second
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentDateTime(new Date());
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, []);
-
-  // Format date
-  const formatDate = (date: Date) => {
-    return date.toLocaleDateString('bn-BD', {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    });
-  };
-
-  // Format time
-  const formatTime = (date: Date) => {
-    return date.toLocaleTimeString('bn-BD', {
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-    });
   };
 
   // Toggle dark mode

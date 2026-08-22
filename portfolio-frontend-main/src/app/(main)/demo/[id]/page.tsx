@@ -7,11 +7,8 @@ import {
   Star,
   ArrowLeft,
   ExternalLink,
-  Clock,
-  DollarSign,
   Code2,
   Play,
-  Calendar,
   CheckCircle,
 } from 'lucide-react';
 import Link from 'next/link';

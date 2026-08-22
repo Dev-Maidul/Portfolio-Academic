@@ -44,6 +44,7 @@ const AboutService = () => {
     src={profile.aboutImage}
     alt={profile.name}
     fill
+    sizes="(max-width: 1024px) 320px, 384px"
     className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
   />
 
