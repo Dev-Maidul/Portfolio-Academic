@@ -3,6 +3,14 @@ export type SocialLink = {
   url: string;
 };
 
+export type CustomSection = {
+  id: string;
+  title: string;
+  subtitle?: string;
+  content: string[];
+  image?: string;
+};
+
 export const defaultProfile = {
   sectionOrder: [
     'research',
@@ -177,6 +185,7 @@ export const defaultProfile = {
     videos: [] as { title: string; youtubeUrl: string }[],
   },
   gallery: [] as { url: string; caption: string }[],
+  customSections: [] as CustomSection[],
 };
 
 export type ProfileData = typeof defaultProfile;
