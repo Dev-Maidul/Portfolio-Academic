@@ -13,7 +13,6 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import ProjectImageSlider from '@/components/common/home/ProjectImageSlider';
-import { getProjectById } from '@/lib/projectsStore';
 import type { Project } from '@/data/projects';
 
 export default function ProjectDetailsPage() {
@@ -26,10 +25,18 @@ export default function ProjectDetailsPage() {
     if (!params.id) return;
 
     async function loadProject() {
-      const found = await getProjectById(params.id as string);
-      if (found) {
-        setProject(found);
-      } else {
+      // See useProfile.ts for why this goes through our own /api route
+      // instead of calling the Firestore client SDK directly.
+      try {
+        const res = await fetch(`/api/projects/${params.id}`, {
+          cache: 'no-store',
+        });
+        if (res.ok) {
+          setProject((await res.json()) as Project);
+        } else {
+          setError('The project you are looking for does not exist.');
+        }
+      } catch {
         setError('The project you are looking for does not exist.');
       }
       setLoading(false);

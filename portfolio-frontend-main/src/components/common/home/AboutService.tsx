@@ -33,8 +33,8 @@ const AboutService = () => {
           <MotionDiv
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, margin: '-80px' }}
             className="flex justify-center lg:justify-end"
           >
             <div className="relative group">
@@ -67,8 +67,8 @@ const AboutService = () => {
               <MotionDiv
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                viewport={{ once: true }}
+                transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                viewport={{ once: true, margin: '-60px' }}
                 className="space-y-6"
               >
                 <h3 className="text-2xl font-semibold text-purple-600 dark:text-purple-400">
@@ -90,8 +90,8 @@ const AboutService = () => {
               <MotionDiv
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, delay: 0.4 }}
-                viewport={{ once: true }}
+                transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                viewport={{ once: true, margin: '-60px' }}
                 className="space-y-6"
               >
                 <h3 className="text-2xl font-semibold text-purple-600 dark:text-purple-400">
@@ -111,8 +111,8 @@ const AboutService = () => {
             <MotionDiv
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
-              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              viewport={{ once: true, margin: '-60px' }}
               className="space-y-6"
             >
               <h3 className="text-2xl font-semibold text-purple-600 dark:text-purple-400">

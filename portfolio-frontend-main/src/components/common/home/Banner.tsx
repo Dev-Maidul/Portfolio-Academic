@@ -10,6 +10,7 @@ import { FaWhatsapp } from 'react-icons/fa';
 import { BrainCircuit, ChevronDown } from 'lucide-react';
 import { useProfile } from '@/hooks/useProfile';
 import { getSocialIcon } from '@/lib/socialIcons';
+import NeuralNetworkBackground from './NeuralNetworkBackground';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -138,7 +139,8 @@ const Banner = () => {
 
   return (
     <section id="home" ref={bannerRef} className="relative  overflow-hidden">
-      <div className="relative pt-20  md:py-20 px-4 sm:px-6 lg:px-8">
+      <NeuralNetworkBackground />
+      <div className="relative z-10 pt-20  md:py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col-reverse items-center  md:flex-row">
           {/* Text Content */}
           <div

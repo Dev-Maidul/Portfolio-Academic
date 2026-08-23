@@ -188,10 +188,10 @@ const SkillSection = () => {
           {skillCategories.map((category, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              viewport={{ once: true, margin: '-60px' }}
               className={`bg-white/30 dark:bg-gray-800/30 backdrop-blur-sm border ${category.borderColor} rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:border-opacity-50`}
             >
               <div className="mb-6 text-center">
@@ -225,10 +225,10 @@ const SkillSection = () => {
         </div>
         {/* Specialized In Badge Strip */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={{ opacity: 0, scale: 0.92 }}
           whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          viewport={{ once: true }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, margin: '-60px' }}
           className="mt-12 sm:mt-16 w-full"
         >
           <div className="text-center mb-4 sm:mb-6">

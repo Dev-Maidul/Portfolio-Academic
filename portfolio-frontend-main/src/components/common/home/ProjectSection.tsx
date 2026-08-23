@@ -2,6 +2,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import {
   Star,
   ArrowRight,
@@ -12,8 +13,9 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import ProjectImageSlider from './ProjectImageSlider';
-import { getProjects } from '@/lib/projectsStore';
 import type { Project } from '@/data/projects';
+
+const easeOut = [0.22, 1, 0.36, 1] as const;
 
 export default function ProjectSection() {
   const [projects, setProjects] = useState<Project[]>([]);
@@ -23,8 +25,15 @@ export default function ProjectSection() {
 
   useEffect(() => {
     async function loadProjects() {
-      setProjects(await getProjects());
-      setLoading(false);
+      try {
+        // See useProfile.ts for why this goes through our own /api route
+        // instead of calling the Firestore client SDK directly.
+        const res = await fetch('/api/projects', { cache: 'no-store' });
+        const all = res.ok ? ((await res.json()) as Project[]) : [];
+        setProjects(all.filter(p => p.active !== false));
+      } finally {
+        setLoading(false);
+      }
     }
     loadProjects();
   }, []);
@@ -104,10 +113,14 @@ export default function ProjectSection() {
 
           {/* PROJECT CARDS - Grid Layout */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {currentProjects.map(project => (
-              <div
+            {currentProjects.map((project, index) => (
+              <motion.div
                 key={project._id}
-                className="group bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: (index % 4) * 0.08, ease: easeOut }}
+                viewport={{ once: true, margin: '-60px' }}
+                className="group bg-white dark:bg-gray-800 rounded-2xl border border-purple-500/10 dark:border-purple-400/10 shadow-md overflow-hidden hover:shadow-xl hover:border-purple-500/30 dark:hover:border-purple-400/30 transition-all duration-300 hover:-translate-y-1 flex flex-col"
               >
                 {/* IMAGE SLIDER */}
                 <div className="relative overflow-hidden h-48">
@@ -179,7 +192,7 @@ export default function ProjectSection() {
                     </Link>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
 

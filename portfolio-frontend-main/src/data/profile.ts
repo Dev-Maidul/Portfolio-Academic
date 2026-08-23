@@ -10,6 +10,7 @@ export const defaultProfile = {
     'skills',
     'experience',
     'awards',
+    'gallery',
     'projects',
     'creative-work',
     'contact',
@@ -175,6 +176,7 @@ export const defaultProfile = {
     ],
     videos: [] as { title: string; youtubeUrl: string }[],
   },
+  gallery: [] as { url: string; caption: string }[],
 };
 
 export type ProfileData = typeof defaultProfile;

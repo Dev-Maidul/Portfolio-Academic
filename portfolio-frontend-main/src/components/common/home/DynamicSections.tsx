@@ -5,10 +5,14 @@ import { sectionRegistry, defaultSectionOrder } from './sectionRegistry';
 
 export default function DynamicSections() {
   const profile = useProfile();
-  const order =
+  const savedOrder =
     profile.sectionOrder && profile.sectionOrder.length > 0
       ? profile.sectionOrder
       : defaultSectionOrder;
+  // Include any section keys added to the registry after this profile's
+  // sectionOrder was last saved (e.g. a saved order predating a new section).
+  const missing = defaultSectionOrder.filter(key => !savedOrder.includes(key));
+  const order = [...savedOrder, ...missing];
 
   return (
     <>

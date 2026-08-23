@@ -11,6 +11,8 @@ export type Project = {
   featured: boolean;
   videoUrl?: string;
   liveUrl?: string;
+  order?: number;
+  active?: boolean;
 };
 
 export const defaultProjects: Project[] = [
@@ -36,6 +38,8 @@ export const defaultProjects: Project[] = [
     rating: 5,
     featured: true,
     liveUrl: '',
+    order: 0,
+    active: true,
   },
   {
     _id: 'ielts-abroad',
@@ -50,6 +54,8 @@ export const defaultProjects: Project[] = [
     rating: 5,
     featured: true,
     liveUrl: '',
+    order: 1,
+    active: true,
   },
   {
     _id: 'osa-ecg-classification',
@@ -64,5 +70,7 @@ export const defaultProjects: Project[] = [
     rating: 5,
     featured: false,
     liveUrl: '',
+    order: 2,
+    active: true,
   },
 ];

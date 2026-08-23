@@ -41,13 +41,24 @@ const ContactUs = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      // Posted to our own /api route (server-side Firestore write) rather
+      // than the Firestore client SDK directly — see useProfile.ts for why:
+      // some visitor networks block firestore.googleapis.com outright.
+      const res = await fetch('/api/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      if (!res.ok) throw new Error('Failed to send message');
       setSubmitStatus('success');
       setFormData({ name: '', email: '', phone: '', message: '' });
+    } catch {
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
       setTimeout(() => setSubmitStatus(null), 3000);
-    }, 1500);
+    }
   };
 
   return (
@@ -65,8 +76,8 @@ const ContactUs = () => {
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              viewport={{ once: true, margin: '-80px' }}
               className="backdrop-blur-md bg-white/30 dark:bg-gray-800/30 rounded-md p-6 shadow-lg border border-white/30 dark:border-gray-700/30"
             >
               <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
@@ -154,6 +165,12 @@ const ContactUs = () => {
                     ✓ Message sent successfully! I&apos;ll get back to you soon.
                   </p>
                 )}
+                {submitStatus === 'error' && (
+                  <p className="text-red-600 dark:text-red-400 text-sm text-center mt-2">
+                    Something went wrong. Please try again or email me
+                    directly.
+                  </p>
+                )}
               </form>
             </motion.div>
 
@@ -161,8 +178,8 @@ const ContactUs = () => {
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              viewport={{ once: true, margin: '-80px' }}
               className="backdrop-blur-md bg-white/30 dark:bg-gray-800/30 rounded-md p-6 shadow-lg border border-white/30 dark:border-gray-700/30"
             >
               <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">

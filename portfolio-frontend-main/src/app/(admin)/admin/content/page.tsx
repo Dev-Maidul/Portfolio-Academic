@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Plus, Trash2, Save, Loader2 } from 'lucide-react';
+import { Plus, Trash2, Save, Loader2, Upload } from 'lucide-react';
 import { useProfile } from '@/hooks/useProfile';
 import { useResearch } from '@/hooks/useResearch';
 import { updateProfile, updateResearch } from '@/lib/contentStore';
 import { defaultProfile, type ProfileData } from '@/data/profile';
 import { defaultResearch, type ResearchItem } from '@/data/research';
+import { uploadImageToImgbb } from '@/utils/imageUpload';
 
 const linesToArray = (text: string) =>
   text
@@ -85,6 +86,11 @@ export default function ContentPage() {
   const [savingResearch, setSavingResearch] = useState(false);
   const [savedMsg, setSavedMsg] = useState('');
 
+  const [galleryFile, setGalleryFile] = useState<File | null>(null);
+  const [galleryCaption, setGalleryCaption] = useState('');
+  const [uploadingGallery, setUploadingGallery] = useState(false);
+  const [galleryError, setGalleryError] = useState('');
+
   useEffect(() => {
     async function sync() {
       setForm(profile);
@@ -107,6 +113,25 @@ export default function ContentPage() {
       setTimeout(() => setSavedMsg(''), 3000);
     } finally {
       setSavingProfile(false);
+    }
+  };
+
+  const handleAddGalleryPhoto = async () => {
+    if (!galleryFile) return;
+    setUploadingGallery(true);
+    setGalleryError('');
+    try {
+      const url = await uploadImageToImgbb(galleryFile);
+      setForm(f => ({
+        ...f,
+        gallery: [...f.gallery, { url, caption: galleryCaption.trim() }],
+      }));
+      setGalleryFile(null);
+      setGalleryCaption('');
+    } catch {
+      setGalleryError('Upload failed. Please try again.');
+    } finally {
+      setUploadingGallery(false);
     }
   };
 
@@ -794,6 +819,86 @@ export default function ContentPage() {
               className="flex items-center gap-2 text-sm text-[#FF6B35] hover:underline mt-3"
             >
               <Plus size={16} /> Add video
+            </button>
+          </div>
+        </Card>
+
+        {/* GALLERY */}
+        <Card title="Gallery">
+          <p className="text-sm text-gray-500 dark:text-gray-400 -mt-2">
+            Upload award ceremony photos, event pictures, etc. Shown as a
+            carousel on the public site.
+          </p>
+
+          {form.gallery.length > 0 && (
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              {form.gallery.map((photo, i) => (
+                <div
+                  key={i}
+                  className="relative border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={photo.url}
+                    alt={photo.caption || `Gallery photo ${i + 1}`}
+                    className="w-full h-28 object-cover"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Caption"
+                    value={photo.caption}
+                    onChange={e => {
+                      const next = [...form.gallery];
+                      next[i] = { ...next[i], caption: e.target.value };
+                      setForm({ ...form, gallery: next });
+                    }}
+                    className="w-full px-2 py-1 text-xs border-t border-gray-200 dark:border-gray-700 focus:outline-none dark:bg-gray-700 dark:text-white"
+                  />
+                  <button
+                    onClick={() =>
+                      setForm({
+                        ...form,
+                        gallery: form.gallery.filter((_, idx) => idx !== i),
+                      })
+                    }
+                    className="absolute top-1.5 right-1.5 bg-black/60 hover:bg-black/80 text-white p-1 rounded-full"
+                    aria-label="Remove photo"
+                  >
+                    <Trash2 size={12} />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div className="pt-4 border-t border-gray-200 dark:border-gray-700 space-y-3">
+            <input
+              type="file"
+              accept="image/*"
+              onChange={e => setGalleryFile(e.target.files?.[0] ?? null)}
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent dark:bg-gray-700 dark:text-white file:mr-3 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-sm file:bg-[#FF6B35] file:text-white hover:file:bg-[#ff8c5a]"
+            />
+            <input
+              type="text"
+              placeholder="Caption (e.g. CUPB Full Scholarship award ceremony)"
+              value={galleryCaption}
+              onChange={e => setGalleryCaption(e.target.value)}
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#FF6B35] focus:border-transparent dark:bg-gray-700 dark:text-white"
+            />
+            {galleryError && (
+              <p className="text-sm text-red-500">{galleryError}</p>
+            )}
+            <button
+              onClick={handleAddGalleryPhoto}
+              disabled={!galleryFile || uploadingGallery}
+              className="flex items-center gap-2 text-sm text-[#FF6B35] hover:underline disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {uploadingGallery ? (
+                <Loader2 size={16} className="animate-spin" />
+              ) : (
+                <Upload size={16} />
+              )}
+              {uploadingGallery ? 'Uploading...' : 'Upload photo'}
             </button>
           </div>
         </Card>

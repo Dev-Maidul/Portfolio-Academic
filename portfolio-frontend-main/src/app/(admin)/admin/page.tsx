@@ -8,22 +8,27 @@ import {
   FileEdit,
   ExternalLink,
   ArrowRight,
+  Mail,
 } from 'lucide-react';
 import { getProjects } from '@/lib/projectsStore';
 import { getResearch } from '@/lib/contentStore';
+import { getMessages } from '@/lib/messagesStore';
 
 const Page = () => {
   const [projectCount, setProjectCount] = useState<number | null>(null);
   const [researchCount, setResearchCount] = useState<number | null>(null);
+  const [unreadCount, setUnreadCount] = useState<number | null>(null);
 
   useEffect(() => {
     async function load() {
-      const [projects, research] = await Promise.all([
+      const [projects, research, messages] = await Promise.all([
         getProjects(),
         getResearch(),
+        getMessages(),
       ]);
       setProjectCount(projects.length);
       setResearchCount(research.length);
+      setUnreadCount(messages.filter(m => m.status === 'Unread').length);
     }
     load();
   }, []);
@@ -66,7 +71,7 @@ const Page = () => {
         </div>
 
         {/* Stats Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 md:gap-6 mb-6 md:mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 md:gap-6 mb-6 md:mb-8">
           <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-5 md:p-6 flex items-center gap-4">
             <div className="bg-gradient-to-br from-orange-500 to-orange-600 p-3 rounded-xl flex-shrink-0">
               <FolderKanban size={22} className="text-white" />
@@ -94,6 +99,23 @@ const Page = () => {
               </p>
             </div>
           </div>
+
+          <Link
+            href="/admin/messages"
+            className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-5 md:p-6 flex items-center gap-4 hover:shadow-md transition-shadow"
+          >
+            <div className="bg-gradient-to-br from-blue-500 to-blue-600 p-3 rounded-xl flex-shrink-0">
+              <Mail size={22} className="text-white" />
+            </div>
+            <div>
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                Unread Messages
+              </p>
+              <p className="text-2xl font-bold text-gray-900 dark:text-white">
+                {unreadCount ?? '—'}
+              </p>
+            </div>
+          </Link>
         </div>
 
         {/* Quick Links */}

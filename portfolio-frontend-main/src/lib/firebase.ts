@@ -1,5 +1,5 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getFirestore } from 'firebase/firestore';
+import { initializeFirestore, getFirestore } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 
 const firebaseConfig = {
@@ -11,9 +11,20 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-export const firebaseApp = getApps().length
-  ? getApp()
-  : initializeApp(firebaseConfig);
+const isNewApp = getApps().length === 0;
 
-export const db = getFirestore(firebaseApp);
+export const firebaseApp = isNewApp ? initializeApp(firebaseConfig) : getApp();
+
+// Firestore's default WebChannel/gRPC-streaming transport gets blocked on
+// some networks (notably mainland China), surfacing as
+// "FirebaseError: Failed to get document because the client is offline"
+// even though the REST API is reachable fine. Auto-detecting long-polling
+// falls back to plain HTTP long-polling only when the streaming transport
+// doesn't work, so it costs nothing on networks where streaming is fine.
+export const db = isNewApp
+  ? initializeFirestore(firebaseApp, {
+      experimentalAutoDetectLongPolling: true,
+    })
+  : getFirestore(firebaseApp);
+
 export const auth = getAuth(firebaseApp);

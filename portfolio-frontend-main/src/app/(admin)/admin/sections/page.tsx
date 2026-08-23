@@ -16,11 +16,14 @@ export default function SectionsPage() {
 
   useEffect(() => {
     async function sync() {
-      setOrder(
+      const savedOrder =
         profile.sectionOrder && profile.sectionOrder.length > 0
           ? profile.sectionOrder
-          : defaultSectionOrder,
+          : defaultSectionOrder;
+      const missing = defaultSectionOrder.filter(
+        key => !savedOrder.includes(key),
       );
+      setOrder([...savedOrder, ...missing]);
     }
     sync();
   }, [profile]);

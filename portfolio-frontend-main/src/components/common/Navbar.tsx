@@ -29,6 +29,7 @@ export default function Navbar() {
         'research',
         'about',
         'skills',
+        'gallery',
         'projects',
         'contact',
       ];
@@ -68,6 +69,7 @@ export default function Navbar() {
     { name: 'Research', href: '#research', id: 'research' },
     { name: 'About', href: '#about', id: 'about' },
     { name: 'Skills', href: '#skills', id: 'skills' },
+    { name: 'Gallery', href: '#gallery', id: 'gallery' },
     { name: 'Projects', href: '#projects', id: 'projects' },
     { name: 'Contact', href: '#contact', id: 'contact' },
   ];

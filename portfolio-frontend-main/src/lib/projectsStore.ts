@@ -6,6 +6,7 @@ import {
   addDoc,
   updateDoc,
   deleteDoc,
+  writeBatch,
 } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { defaultProjects, type Project } from '@/data/projects';
@@ -16,9 +17,10 @@ export async function getProjects(): Promise<Project[]> {
   const snapshot = await getDocs(collection(db, COLLECTION));
   if (snapshot.empty) return defaultProjects;
 
-  return snapshot.docs.map(
+  const projects = snapshot.docs.map(
     d => ({ ...(d.data() as Omit<Project, '_id'>), _id: d.id }) as Project,
   );
+  return projects.sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
 }
 
 export async function getProjectById(
@@ -49,4 +51,12 @@ export async function updateProject(
 
 export async function deleteProject(id: string): Promise<void> {
   await deleteDoc(doc(db, COLLECTION, id));
+}
+
+export async function reorderProjects(orderedIds: string[]): Promise<void> {
+  const batch = writeBatch(db);
+  orderedIds.forEach((id, index) => {
+    batch.update(doc(db, COLLECTION, id), { order: index });
+  });
+  await batch.commit();
 }
